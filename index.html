@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6e8ea" />
+  <meta name="description" content="A modern glassmorphism birthday site for Marwa." />
+  <title>Happy Birthday Marwa ✨</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <!-- canvas-confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+  <!-- Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            glass: '0 10px 30px rgba(17, 12, 46, 0.12)',
+            glow: '0 0 0 1px rgba(255,255,255,0.25), 0 15px 45px rgba(255, 105, 180, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --rose: 255, 188, 201;
+      --roseGold: 232, 166, 165;
+      --cream: 255, 248, 240;
+      --ink: 20, 16, 26;
+    }
+
+    html, body { height: 100%; }
+    body{
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 800px at 15% 10%, rgba(var(--rose), .45), transparent 55%),
+        radial-gradient(900px 700px at 80% 20%, rgba(var(--roseGold), .35), transparent 55%),
+        radial-gradient(900px 900px at 50% 90%, rgba(255, 255, 255, .5), transparent 55%),
+        linear-gradient(135deg, rgba(255, 246, 248, 1), rgba(249, 236, 231, 1), rgba(255, 250, 245, 1));
+      color: rgba(var(--ink), .92);
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism utility */
+    .glass{
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 30px rgba(17, 12, 46, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-strong{
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 15px 45px rgba(255, 105, 180, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Hero parallax background */
+    .hero-bg{
+      /* Replace this URL with Marwa's photo (high-res works best) */
+      --hero-url: url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=2400&q=80");
+      background-image:
+        linear-gradient(120deg, rgba(255,255,255,.25), rgba(255, 209, 220, .12)),
+        radial-gradient(800px 600px at 30% 20%, rgba(255,255,255,.4), transparent 60%),
+        var(--hero-url);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: translate3d(0,0,0);
+    }
+
+    /* Nice scrollbars (optional) */
+    ::-webkit-scrollbar { height: 10px; width: 10px; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--roseGold), .55);
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,.35); }
+
+    /* Typewriter caret */
+    .caret::after{
+      content: "▍";
+      display: inline-block;
+      margin-left: 4px;
+      opacity: 1;
+      animation: blink 1s infinite;
+      transform: translateY(-1px);
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Masonry (CSS columns) */
+    .masonry { column-count: 1; column-gap: 1rem; }
+    @media (min-width: 640px) { .masonry { column-count: 2; } }
+    @media (min-width: 1024px){ .masonry { column-count: 3; } }
+    .masonry-item { break-inside: avoid; margin: 0 0 1rem 0; }
+
+    /* Gallery 3D tilt base */
+    .tilt{
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+    }
+    .tilt:hover{ filter: saturate(1.05); }
+    .tilt .tilt-inner{
+      transform: translateZ(32px);
+    }
+
+    /* Wishes wall marquee */
+    .marquee {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Accessibility: reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .marquee { animation: none; }
+      .caret::after{ animation: none; }
+      .tilt { transition: none; }
+      [data-aos] { transition: none !important; }
+    }
+
+    /* Floating gradient blob */
+    .blob{
+      filter: blur(24px);
+      opacity: .65;
+      transform: translateZ(0);
+    }
+
+    /* Subtle sparkle */
+    .sparkle{
+      position: relative;
+    }
+    .sparkle::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius: inherit;
+      background: radial-gradient(450px 120px at 10% 10%, rgba(255,255,255,.7), transparent 55%),
+                  radial-gradient(260px 120px at 90% 30%, rgba(255, 215, 223, .6), transparent 55%),
+                  linear-gradient(90deg, rgba(255,255,255,.2), rgba(255,255,255,0));
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Interactive Features Styles */
+    .memory-orb {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.8), rgba(255, 105, 180, 0.6));
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memory-orb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 50px rgba(255, 105, 180, 0.8);
+    }
+
+    .memory-orb::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: orbGlow 3s linear infinite;
+    }
+
+    @keyframes orbGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.8);
+      font-size: 20px;
+      animation: floatUp 4s linear;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .interactive-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+    }
+
+    .swiper {
+      width: 100%;
+      padding: 50px 0;
+    }
+
+    .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 300px;
+      height: 400px;
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    #particles-js {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .birthday-game {
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.9), rgba(255, 105, 180, 0.9));
+      border-radius: 20px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-balloon {
+      display: inline-block;
+      font-size: 3rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin: 10px;
+    }
+
+    .game-balloon:hover {
+      transform: scale(1.2);
+    }
+
+    .game-balloon.popped {
+      transform: scale(0);
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body class="font-body antialiased selection:bg-pink-200/70 selection:text-black">
+  <!-- Decorative blobs -->
+  <div id="particles-js"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <!-- ... -->
+    <div class="blob absolute -top-24 -left-24 h-72 w-72 rounded-full bg-pink-200/70"></div>
+    <div class="blob absolute top-32 -right-24 h-80 w-80 rounded-full bg-rose-200/60"></div>
+    <div class="blob absolute -bottom-28 left-1/3 h-96 w-96 rounded-full bg-amber-50/70"></div>
+  </div>
+
+  <!-- Floating Hearts Container -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Top nav -->
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 py-3">
+      <nav class="glass sparkle flex items-center justify-between rounded-2xl px-4 py-3">
+        <div class="flex items-center gap-3">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/40 border border-white/50">
+            <i class="fa-solid fa-cake-candles text-pink-500/80"></i>
+          </div>
+          <div class="leading-tight">
+            <p class="font-display text-lg tracking-wide">Marwa</p>
+            <p class="text-xs text-black/55 -mt-1">A soft-glass birthday story</p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 text-sm">
+          <a href="#countdown" class="px-3 py-2 rounded-xl hover:bg-white/35 transition">Countdown</a>
+          <a href="#gallery" class="px-3 py-2 rounded-xl hover:bg-white/35 transition">Gallery</a>
+          <a href="#timeline" class="px-3 py-2 rounded-xl hover:bg-white/35 transition">Memory Lane</a>
+          <a href="#wishes" class="px-3 py-2 rounded-xl hover:bg-white/35 transition">Wishes</a>
+        </div>
+
+        <button id="openSettingsTop"
+          class="group inline-flex items-center gap-2 rounded-xl bg-white/40 border border-white/50 px-3 py-2 text-sm hover:bg-white/55 transition focus:outline-none focus:ring-2 focus:ring-pink-300"
+          aria-label="Open birthday settings">
+          <i class="fa-solid fa-sliders text-pink-500/80 group-hover:rotate-6 transition"></i>
+          <span class="hidden sm:inline">Customize</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative">
+    <div class="hero-bg relative min-h-[92vh] w-full overflow-hidden">
+      <!-- Parallax overlay (glass panel) -->
+      <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-white/5 to-white/30"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 py-10 sm:py-16 min-h-[92vh] flex items-center">
+        <div class="grid w-full grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div class="glass-strong sparkle rounded-3xl p-6 sm:p-10 shadow-glow">
+              <p class="inline-flex items-center gap-2 rounded-full bg-white/45 border border-white/50 px-4 py-2 text-xs sm:text-sm text-black/70">
+                <i class="fa-solid fa-sparkles text-pink-500/70"></i>
+                Today we celebrate <span class="font-medium" id="nameInline">Marwa</span> 💗
+              </p>
+
+              <h1 class="mt-5 font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05]">
+                Happy Birthday,
+                <span class="bg-gradient-to-r from-pink-500/80 via-rose-400/80 to-amber-300/80 bg-clip-text text-transparent">Marwa</span>
+              </h1>
+
+              <p class="mt-4 text-base sm:text-lg text-black/70 leading-relaxed">
+                A dreamy little girl, sana sa3iida best marwa fl3alam 💗💗💗💗💗: 
+                <span class="font-medium">💗our little Billie Eilish💗</span>
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-3 items-center">
+                <div class="glass rounded-2xl px-4 py-3">
+                  <p class="text-xs text-black/55">You are</p>
+                  <p class="text-lg sm:text-xl font-semibold">
+                    <span id="typewriter" class="caret"></span>
+                  </p>
+                </div>
+
+                <div class="glass rounded-2xl px-4 py-3">
+                  <p class="text-xs text-black/55">Turning</p>
+                  <p class="text-lg sm:text-xl font-semibold">
+                    <span id="ageInline">—</span>
+                    <span class="text-black/60 font-medium">years</span>
+                  </p>
+                </div>
+
+                <a href="#countdown"
+                   class="inline-flex items-center gap-2 rounded-2xl bg-black/80 text-white px-5 py-3 hover:bg-black transition focus:outline-none focus:ring-2 focus:ring-pink-300">
+                  <i class="fa-regular fa-clock"></i>
+                  <span>See the countdown</span>
+                </a>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2 text-xs sm:text-sm text-black/60">
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/35 border border-white/50 px-3 py-2">
+                  <i class="fa-solid fa-music text-pink-500/75"></i> Billie Eilish
+                </span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/35 border border-white/50 px-3 py-2">
+                  <i class="fa-solid fa-futbol text-pink-500/75"></i> FC Barcelona
+                </span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/35 border border-white/50 px-3 py-2">
+                  <i class="fa-solid fa-star text-pink-500/75"></i> Messi
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="glass sparkle rounded-3xl p-6 sm:p-8">
+              <div class="flex items-center justify-between">
+                <p class="font-display text-xl">Quick Highlights</p>
+                <span class="text-xs text-black/55">soft + modern</span>
+              </div>
+
+              <div class="mt-5 grid gap-3">
+                <div class="glass rounded-2xl p-4 flex items-center gap-3">
+                  <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/50 border border-white/55">
+                    <i class="fa-solid fa-wand-magic-sparkles text-pink-500/80"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold">Glassmorphism vibe</p>
+                    <p class="text-xs text-black/60">Frosted cards + rose-gold glow</p>
+                  </div>
+                </div>
+
+                <div class="glass rounded-2xl p-4 flex items-center gap-3">
+                  <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/50 border border-white/55">
+                    <i class="fa-solid fa-images text-pink-500/80"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold">Interactive gallery</p>
+                    <p class="text-xs text-black/60">Masonry + 3D tilt hover</p>
+                  </div>
+                </div>
+
+                <div class="glass rounded-2xl p-4 flex items-center gap-3">
+                  <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/50 border border-white/55">
+                    <i class="fa-solid fa-burst text-pink-500/80"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold">Surprise confetti</p>
+                    <p class="text-xs text-black/60">A big celebration button 🎉</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between">
+                <a href="#gallery" class="text-sm font-medium underline decoration-pink-300/70 underline-offset-4 hover:decoration-pink-400">
+                  Explore the memories
+                </a>
+                <button id="openSettingsHero"
+                  class="inline-flex items-center gap-2 rounded-xl bg-white/45 border border-white/60 px-4 py-2 text-sm hover:bg-white/60 transition focus:outline-none focus:ring-2 focus:ring-pink-300"
+                  aria-label="Open settings">
+                  <i class="fa-solid fa-pen-to-square text-pink-500/80"></i>
+                  <span>Set birthday</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soft bottom fade -->
+      <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-white/60"></div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="countdown" class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7" data-aos="fade-up" data-aos-duration="700">
+        <div class="glass-strong sparkle rounded-3xl p-6 sm:p-10">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-display text-3xl sm:text-4xl">Countdown to your exact moment ✨</h2>
+              <p class="mt-3 text-black/65 leading-relaxed">
+                Set the date + time of Marwa’s birth and we’ll count down to the next time it hits that exact moment again.
+              </p>
+            </div>
+            <div class="hidden sm:block">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/45 border border-white/55 px-4 py-2 text-xs text-black/65">
+                <i class="fa-solid fa-hourglass-half text-pink-500/80"></i>
+                Live timer
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="glass rounded-2xl p-4 text-center">
+              <p class="text-xs text-black/55">Days</p>
+              <p class="mt-1 text-3xl font-semibold tabular-nums" id="cdDays">—</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <p class="text-xs text-black/55">Hours</p>
+              <p class="mt-1 text-3xl font-semibold tabular-nums" id="cdHours">—</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <p class="text-xs text-black/55">Minutes</p>
+              <p class="mt-1 text-3xl font-semibold tabular-nums" id="cdMinutes">—</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <p class="text-xs text-black/55">Seconds</p>
+              <p class="mt-1 text-3xl font-semibold tabular-nums" id="cdSeconds">—</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3 items-center">
+            <div class="inline-flex items-center gap-2 text-sm text-black/60">
+              <i class="fa-regular fa-calendar text-pink-500/70"></i>
+              <span>Target:</span>
+              <span class="font-medium text-black/80" id="targetLabel">Not set yet</span>
+            </div>
+
+            <span class="hidden sm:inline text-black/35">•</span>
+
+            <div class="inline-flex items-center gap-2 text-sm text-black/60">
+              <i class="fa-regular fa-heart text-pink-500/70"></i>
+              <span class="font-medium text-black/80" id="countdownStatus">Waiting for you to set it</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700">
+        <div class="glass sparkle rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display text-2xl">Birthday Settings</h3>
+          <p class="mt-2 text-sm text-black/65">
+            Update these anytime (saved in your browser).
+          </p>
+
+          <form id="settingsForm" class="mt-5 grid gap-4">
+            <label class="grid gap-2">
+              <span class="text-xs text-black/60">Name</span>
+              <div class="relative">
+                <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 text-black/40"></i>
+                <input id="nameInput" type="text" value="Marwa"
+                       class="w-full rounded-2xl bg-white/55 border border-white/60 px-10 py-3 text-sm outline-none focus:ring-2 focus:ring-pink-300" />
+              </div>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="text-xs text-black/60">Turning age</span>
+              <div class="relative">
+                <i class="fa-solid fa-hashtag absolute left-3 top-1/2 -translate-y-1/2 text-black/40"></i>
+                <input id="ageInput" type="number" min="1" step="1" placeholder="e.g., 18"
+                       class="w-full rounded-2xl bg-white/55 border border-white/60 px-10 py-3 text-sm outline-none focus:ring-2 focus:ring-pink-300" />
+              </div>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="grid gap-2">
+                <span class="text-xs text-black/60">Birth date (month/day matters)</span>
+                <input id="dateInput" type="date"
+                       class="w-full rounded-2xl bg-white/55 border border-white/60 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-pink-300" />
+              </label>
+
+              <label class="grid gap-2">
+                <span class="text-xs text-black/60">Birth time</span>
+                <input id="timeInput" type="time" step="1"
+                       class="w-full rounded-2xl bg-white/55 border border-white/60 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-pink-300" />
+              </label>
+            </div>
+
+            <button type="submit"
+                    class="inline-flex items-center justify-center gap-2 rounded-2xl bg-black/85 text-white px-5 py-3 text-sm font-medium hover:bg-black transition focus:outline-none focus:ring-2 focus:ring-pink-300">
+              <i class="fa-solid fa-check"></i>
+              Save settings
+            </button>
+
+            <button id="resetSettings" type="button"
+                    class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/55 border border-white/60 px-5 py-3 text-sm font-medium text-black/70 hover:bg-white/70 transition focus:outline-none focus:ring-2 focus:ring-pink-300">
+              <i class="fa-solid fa-rotate-left text-pink-500/80"></i>
+              Reset to defaults
+            </button>
+
+            <p class="text-xs text-black/55 leading-relaxed">
+              Tip: You can replace the hero photo by editing <span class="font-mono">--hero-url</span> in the <span class="font-mono">.hero-bg</span> CSS.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="mx-auto max-w-6xl px-4 pb-14 sm:pb-20">
+    <div class="glass-strong sparkle rounded-3xl p-6 sm:p-10" data-aos="fade-up" data-aos-duration="700">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl">A little photo gallery</h2>
+          <p class="mt-2 text-black/65">
+            Hover (or tap) for a gentle zoom + dreamy 3D tilt.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm text-black/60">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/45 border border-white/55 px-3 py-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-pink-500/75"></i> Glass + glow
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/45 border border-white/55 px-3 py-2">
+            <i class="fa-solid fa-cubes-stacked text-pink-500/75"></i> Masonry grid
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-8 masonry">
+        <!-- Replace these with Marwa’s photos -->
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 1"
+                 src="https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Golden hour smiles</p>
+              <p class="text-xs text-black/55"> glowing</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 2"
+                 src="https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Aesthetic moments</p>
+              <p class="text-xs text-black/55">little details</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 3"
+                 src="https://images.unsplash.com/photo-1520975682031-ae67bb2e367a?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Confidence energy</p>
+              <p class="text-xs text-black/55">main character</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 4"
+                 src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Weekend sparkle</p>
+              <p class="text-xs text-black/55">soft glam</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 5"
+                 src="https://images.unsplash.com/photo-1524503033411-f9f3c6f1d4e8?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">City lights</p>
+              <p class="text-xs text-black/55">dreamy vibes</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 6"
+                 src="https://images.unsplash.com/photo-1520975681483-c74b944f47b6?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Soft-focus joy</p>
+              <p class="text-xs text-black/55">pure happiness</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 7"
+                 src="https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Pretty candid</p>
+              <p class="text-xs text-black/55">effortless</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 8"
+                 src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Glow </p>
+              <p class="text-xs text-black/55"></p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <figure class="masonry-item">
+          <div class="tilt glass rounded-3xl overflow-hidden">
+            <img class="w-full h-auto block" alt="Memory 9"
+                 src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80" />
+            <figcaption class="tilt-inner p-4">
+              <p class="text-sm font-medium">Laughing through it</p>
+              <p class="text-xs text-black/55">always you</p>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <p class="mt-6 text-xs text-black/55">
+        Gallery images are placeholders—swap them with Marwa’s photos for the full effect.
+      </p>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="mx-auto max-w-6xl px-4 pb-14 sm:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-4" data-aos="fade-up" data-aos-duration="700">
+        <div class="glass-strong sparkle rounded-3xl p-6 sm:p-10">
+          <h2 class="font-display text-3xl sm:text-4xl">Memory Lane</h2>
+          <p class="mt-3 text-black/65 leading-relaxed">
+            Little milestones that feel like tiny movies. Scroll down—each moment slides into view.
+          </p>
+
+          <div class="mt-6 grid gap-3">
+            <div class="glass rounded-2xl p-4 flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/50 border border-white/60">
+                <i class="fa-solid fa-music text-pink-500/80"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold">Favorite Artist</p>
+                <p class="text-xs text-black/60">Billie Eilish</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-4 flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/50 border border-white/60">
+                <i class="fa-solid fa-shield-halved text-pink-500/80"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold">Favorite Team</p>
+                <p class="text-xs text-black/60">FC Barcelona</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-4 flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/50 border border-white/60">
+                <i class="fa-solid fa-star text-pink-500/80"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold">Favorite Player</p>
+                <p class="text-xs text-black/60">Lionel Messi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700">
+        <div class="glass sparkle rounded-3xl p-6 sm:p-10">
+          <div class="relative">
+            <!-- vertical line -->
+            <div aria-hidden="true" class="absolute left-3 sm:left-4 top-0 bottom-0 w-px bg-white/70"></div>
+
+            <div class="grid gap-6">
+              <!-- item -->
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-heart text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold">Day we met</p>
+                  <p class="mt-1 text-sm text-black/65">The day everything got brighter—and a lot more fun.</p>
+                </div>
+              </div>
+
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-camera-retro text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold">First big photo day</p>
+                  <p class="mt-1 text-sm text-black/65">Captured the kind of smile that makes time pause.</p>
+                </div>
+              </div>
+
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-plane-up text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold"> trip</p>
+                  <p class="mt-1 text-sm text-black/65">New places, new memories, same sparkle.</p>
+                </div>
+              </div>
+
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-futbol text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold">Barça era</p>
+                  <p class="mt-1 text-sm text-black/65">When the heart says “Visca Barça” — it means it.</p>
+                </div>
+              </div>
+
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-music text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold">Billie on repeat</p>
+                  <p class="mt-1 text-sm text-black/65">Soft vocals, deep vibes, and a soundtrack for your glow-up.</p>
+                </div>
+              </div>
+
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-star text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold">Messi magic moments</p>
+                  <p class="mt-1 text-sm text-black/65">The kind of greatness that makes you believe in miracles.</p>
+                </div>
+              </div>
+
+              <div class="relative pl-12 sm:pl-14" data-aos="fade-up">
+                <div class="absolute left-0 top-2 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 border border-white/80 grid place-items-center">
+                  <i class="fa-solid fa-cake-candles text-pink-500/80 text-sm"></i>
+                </div>
+                <div class="glass rounded-2xl p-5">
+                  <p class="text-xs text-black/55">Milestone</p>
+                  <p class="text-lg font-semibold">This birthday</p>
+                  <p class="mt-1 text-sm text-black/65">More joy, more growth, more you. Always.Ahlaaaa MAghwaaaaaaa</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6 text-xs text-black/55">
+            You can edit milestones directly in the HTML—search for “Memory Lane” items.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WISHES WALL -->
+  <section id="wishes" class="mx-auto max-w-6xl px-4 pb-20">
+    <div class="glass-strong sparkle rounded-3xl p-6 sm:p-10" data-aos="fade-up" data-aos-duration="700">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl">Wishes Wall</h2>
+          <p class="mt-2 text-black/65">
+            Messages from friends—floating by like little love-notes.
+          </p>
+        </div>
+        <div class="text-xs text-black/55 md:text-right">
+          <p><i class="fa-solid fa-arrow-left-long mr-2 text-pink-500/70"></i>auto-scrolling</p>
+        </div>
+      </div>
+
+      <div class="mt-8 overflow-hidden rounded-3xl border border-white/60 bg-white/25">
+        <div id="wishesTrack" class="marquee py-5 px-5">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-black/55">Favorite artist</p>
+          <p class="mt-1 text-lg font-semibold"><i class="fa-solid fa-music text-pink-500/75 mr-2"></i>Billie Eilish</p>
+          <p class="mt-1 text-sm text-black/65">May your year hit like your favorite chorus.</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-black/55">Favorite team</p>
+          <p class="mt-1 text-lg font-semibold"><i class="fa-solid fa-futbol text-pink-500/75 mr-2"></i>FC Barcelona</p>
+          <p class="mt-1 text-sm text-black/65">May your days feel like a perfect tiki-taka flow.</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-black/55">Favorite player</p>
+          <p class="mt-1 text-lg font-semibold"><i class="fa-solid fa-star text-pink-500/75 mr-2"></i>Lionel Messi</p>
+          <p class="mt-1 text-sm text-black/65">May you score goals—quietly, brilliantly, consistently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pb-24">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="glass sparkle rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-display text-xl">Happy Birthday, <span id="footerName">Marwa</span> 💗</p>
+          <p class="text-sm text-black/60 mt-1">wish you a happy life </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a class="inline-flex items-center gap-2 rounded-2xl bg-white/55 border border-white/60 px-4 py-2 text-sm hover:bg-white/70 transition"
+             href="#"
+             onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+            <i class="fa-solid fa-arrow-up text-pink-500/75"></i> Back to top
+          </a>
+          <button id="openSettingsFooter" class="inline-flex items-center gap-2 rounded-2xl bg-black/85 text-white px-4 py-2 text-sm hover:bg-black transition focus:outline-none focus:ring-2 focus:ring-pink-300">
+            <i class="fa-solid fa-sliders"></i> Settings
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Surprise Button -->
+  <button id="surpriseBtn"
+          class="fixed bottom-6 right-6 z-50 group rounded-2xl bg-black/85 text-white px-5 py-4 shadow-glow hover:bg-black transition focus:outline-none focus:ring-2 focus:ring-pink-300"
+          aria-label="Surprise! Confetti and happy birthday music">
+    <span class="inline-flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/15 border border-white/15 group-hover:rotate-6 transition">
+        <i class="fa-solid fa-burst text-pink-200"></i>
+      </span>
+      <span class="text-left leading-tight">
+        <span class="block text-sm font-semibold">Surprise</span>
+        <span class="block text-xs text-white/70">tap me 🎉</span>
+      </span>
+    </span>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast"
+       class="pointer-events-none fixed bottom-24 right-6 z-50 opacity-0 translate-y-2 transition duration-300">
+    <div class="glass-strong rounded-2xl px-4 py-3 text-sm text-black/75">
+      <i class="fa-solid fa-wand-magic-sparkles text-pink-500/80 mr-2"></i>
+      <span id="toastText">Surprise!</span>
+    </div>
+  </div>
+
+  <!-- Minimal Modal (Settings shortcut) -->
+  <div id="modalOverlay" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
+    <div class="relative mx-auto max-w-xl px-4 h-full flex items-center">
+      <div class="glass-strong sparkle w-full rounded-3xl p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-display text-2xl">Customize</p>
+            <p class="text-sm text-black/60 mt-1">Update name, age, and birthday time.</p>
+          </div>
+          <button id="closeModal"
+                  class="rounded-xl bg-white/60 border border-white/70 px-3 py-2 hover:bg-white transition focus:outline-none focus:ring-2 focus:ring-pink-300"
+                  aria-label="Close settings modal">
+            <i class="fa-solid fa-xmark text-black/70"></i>
+          </button>
+        </div>
+
+        <div class="mt-5">
+          <p class="text-sm text-black/65">
+            The settings form is in the <a href="#countdown" class="underline decoration-pink-300 underline-offset-4" id="jumpToForm">Countdown</a> section.
+          </p>
+          <div class="mt-5 flex gap-3">
+            <button id="modalGoToForm" class="inline-flex items-center gap-2 rounded-2xl bg-black/85 text-white px-5 py-3 text-sm hover:bg-black transition focus:outline-none focus:ring-2 focus:ring-pink-300">
+              <i class="fa-regular fa-pen-to-square"></i> Take me there
+            </button>
+            <button id="modalClose" class="inline-flex items-center gap-2 rounded-2xl bg-white/60 border border-white/70 px-5 py-3 text-sm hover:bg-white/80 transition focus:outline-none focus:ring-2 focus:ring-pink-300">
+              <i class="fa-regular fa-circle-check text-pink-500/80"></i> Got it
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-6 text-xs text-black/55">
+          Audio note: the Surprise button plays a synthesized “Happy Birthday” melody (no external file needed).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    /***************
+     * State & config
+     ***************/
+    const STORAGE_KEY = "marwa_bday_site_v1";
+    const DEFAULTS = {
+      name: "Marwa",
+      age: "",
+      // Use birth MONTH/DAY + TIME. We'll count down to the next occurrence each year.
+      date: "", // YYYY-MM-DD (only month/day used)
+      time: "", // HH:MM:SS
+    };
+
+    const compliments = [
+      "Beautiful",
+      "Smart",
+      "Kind",
+      "Brilliant",
+      "Fearless",
+      "Unforgettable",
+    ];
+
+    const wishes = [
+      { from: "sadiq", msg: "Happy birthday, Marwa! May your year be soft, bright, and full of wins ✨", icon: "fa-heart" },
+      { from: "Bestie", msg: "You deserve all the love today (and every day). Shine on 💗", icon: "fa-sparkles" },
+      { from: "Someone who cares", msg: "May your dreams get louder than your doubts.", icon: "fa-wand-magic-sparkles" },
+      { from: "mochji3", msg: "Visca Barça! May your year have Messi-level magic ⭐", icon: "fa-futbol" },
+      { from: "Music twin", msg: "May your birthday hit like a Billie Eilish bridge — iconic.", icon: "fa-music" },
+      { from: "Family", msg: "So proud of you, Marwa. Keep growing with grace 🌸", icon: "fa-crown" },
+      { from: "Friend", msg: "More laughter, more adventures, more you. Happy birthday!", icon: "fa-face-laugh-beam" },
+      { from: "Secret admirer", msg: "You’re a rare kind of wonderful. Enjoy your day 💫", icon: "fa-star" },
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+      } catch {
+        return { ...DEFAULTS };
+      }
+    }
+
+    function saveState(next) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    }
+
+    let state = loadState();
+
+    /***************
+     * DOM refs
+     ***************/
+    const $ = (sel) => document.querySelector(sel);
+
+    const nameInline = $("#nameInline");
+    const footerName = $("#footerName");
+    const ageInline = $("#ageInline");
+    const typewriterEl = $("#typewriter");
+
+    const cdDays = $("#cdDays");
+    const cdHours = $("#cdHours");
+    const cdMinutes = $("#cdMinutes");
+    const cdSeconds = $("#cdSeconds");
+    const targetLabel = $("#targetLabel");
+    const countdownStatus = $("#countdownStatus");
+
+    const settingsForm = $("#settingsForm");
+    const nameInput = $("#nameInput");
+    const ageInput = $("#ageInput");
+    const dateInput = $("#dateInput");
+    const timeInput = $("#timeInput");
+    const resetSettingsBtn = $("#resetSettings");
+
+    const wishesTrack = $("#wishesTrack");
+
+    const surpriseBtn = $("#surpriseBtn");
+    const toast = $("#toast");
+    const toastText = $("#toastText");
+
+    const modalOverlay = $("#modalOverlay");
+    const closeModal = $("#closeModal");
+    const openSettingsTop = $("#openSettingsTop");
+    const openSettingsHero = $("#openSettingsHero");
+    const openSettingsFooter = $("#openSettingsFooter");
+    const modalGoToForm = $("#modalGoToForm");
+    const modalClose = $("#modalClose");
+    const jumpToForm = $("#jumpToForm");
+
+    /***************
+     * AOS init
+     ***************/
+    AOS.init({
+      once: true,
+      offset: 80,
+      duration: 650,
+      easing: "ease-out-cubic",
+    });
+
+    /***************
+     * Typewriter (cycling compliments)
+     ***************/
+    function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+    async function startTypewriter() {
+      let i = 0;
+      while (true) {
+        const word = compliments[i % compliments.length];
+        // type
+        typewriterEl.textContent = "";
+        for (let c = 0; c < word.length; c++) {
+          typewriterEl.textContent += word[c];
+          await sleep(55);
+        }
+        await sleep(900);
+        // delete
+        for (let c = word.length; c >= 0; c--) {
+          typewriterEl.textContent = word.slice(0, c);
+          await sleep(28);
+        }
+        await sleep(180);
+        i++;
+      }
+    }
+
+    /***************
+     * Countdown to next occurrence of birth month/day + time
+     ***************/
+    function pad2(n){ return String(n).padStart(2,"0"); }
+
+    function parseTimeToParts(t) {
+      // Accept "HH:MM" or "HH:MM:SS"
+      if (!t) return null;
+      const parts = t.split(":").map(Number);
+      if (parts.length < 2) return null;
+      return { hh: parts[0] || 0, mm: parts[1] || 0, ss: parts[2] || 0 };
+    }
+
+    function buildNextOccurrence(dateStr, timeStr) {
+      // dateStr is YYYY-MM-DD, but only month/day used (works for annual birthday)
+      if (!dateStr || !timeStr) return null;
+
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return null;
+
+      const tp = parseTimeToParts(timeStr);
+      if (!tp) return null;
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = d.getMonth(); // 0-based
+      const day = d.getDate();
+
+      let target = new Date(year, month, day, tp.hh, tp.mm, tp.ss, 0);
+
+      // If target already passed this year, set to next year
+      if (target.getTime() <= now.getTime()) {
+        target = new Date(year + 1, month, day, tp.hh, tp.mm, tp.ss, 0);
+      }
+
+      return target;
+    }
+
+    function fmtTarget(dt) {
+      try {
+        return dt.toLocaleString(undefined, {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      } catch {
+        return dt.toString();
+      }
+    }
+
+    function updateCountdown() {
+      const target = buildNextOccurrence(state.date, state.time);
+
+      if (!target) {
+        targetLabel.textContent = "Not set yet";
+        countdownStatus.textContent = "Waiting for you to set it";
+        cdDays.textContent = cdHours.textContent = cdMinutes.textContent = cdSeconds.textContent = "—";
+        return;
+      }
+
+      const now = new Date();
+      let diff = Math.max(0, target.getTime() - now.getTime());
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      cdDays.textContent = days;
+      cdHours.textContent = pad2(hours);
+      cdMinutes.textContent = pad2(minutes);
+      cdSeconds.textContent = pad2(seconds);
+
+      targetLabel.textContent = fmtTarget(target);
+
+      if (diff === 0) {
+        countdownStatus.textContent = "It’s the moment! Happy Birthday 🎂";
+      } else if (days === 0) {
+        countdownStatus.textContent = "Almost there… today is sparkling ✨";
+      } else {
+        countdownStatus.textContent = "Counting down to your exact moment";
+      }
+    }
+
+    /***************
+     * Gallery tilt interaction
+     ***************/
+    function setupTiltCards() {
+      const cards = document.querySelectorAll(".tilt");
+      const maxRotate = 10; // degrees
+
+      cards.forEach((card) => {
+        let rect = null;
+
+        function onEnter() {
+          rect = card.getBoundingClientRect();
+          card.style.boxShadow = "0 18px 55px rgba(255, 105, 180, 0.18)";
+        }
+        function onLeave() {
+          card.style.transform = "translateZ(0) scale(1)";
+          card.style.boxShadow = "";
+        }
+
+        function onMove(e) {
+          if (!rect) rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;  // 0..1
+          const y = (e.clientY - rect.top) / rect.height; // 0..1
+
+          const rotY = (x - 0.5) * (maxRotate * 2);
+          const rotX = (0.5 - y) * (maxRotate * 2);
+
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.03)`;
+        }
+
+        // Mouse
+        card.addEventListener("mouseenter", onEnter);
+        card.addEventListener("mousemove", onMove);
+        card.addEventListener("mouseleave", onLeave);
+
+        // Touch (gentle pop)
+        card.addEventListener("touchstart", () => {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1.02)";
+        }, { passive: true });
+        card.addEventListener("touchend", () => {
+          card.style.transform = "translateZ(0) scale(1)";
+        }, { passive: true });
+      });
+    }
+
+    /***************
+     * Wishes wall cards (and seamless loop)
+     ***************/
+    function createWishCard(w) {
+      const el = document.createElement("div");
+      el.className = "glass rounded-2xl p-4 min-w-[260px] max-w-[320px] border border-white/55";
+      el.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-white/55 border border-white/60">
+            <i class="fa-solid ${w.icon} text-pink-500/80"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">${escapeHtml(w.from)}</p>
+            <p class="mt-1 text-sm text-black/65 leading-relaxed">${escapeHtml(w.msg)}</p>
+          </div>
+        </div>
+      `;
+      return el;
+    }
+
+    function renderWishes() {
+      wishesTrack.innerHTML = "";
+      const list = [...wishes, ...wishes]; // duplicate for marquee loop
+      list.forEach(w => wishesTrack.appendChild(createWishCard(w)));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    /***************
+     * Surprise: confetti + synthesized "Happy Birthday" melody
+     ***************/
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 1800);
+    }
+
+    function megaConfetti() {
+      const duration = 1800;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 9,
+          spread: 80,
+          startVelocity: 55,
+          scalar: 1.1,
+          origin: { x: 0.12, y: 0.8 }
+        });
+        confetti({
+          particleCount: 9,
+          spread: 80,
+          startVelocity: 55,
+          scalar: 1.1,
+          origin: { x: 0.88, y: 0.8 }
+        });
+        confetti({
+          particleCount: 7,
+          spread: 120,
+          startVelocity: 40,
+          scalar: 1.0,
+          origin: { x: 0.50, y: 0.35 }
+        });
+
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+
+      // Big finale burst
+      setTimeout(() => {
+        confetti({
+          particleCount: 220,
+          spread: 120,
+          startVelocity: 55,
+          scalar: 1.2,
+          origin: { x: 0.5, y: 0.35 }
+        });
+      }, 600);
+    }
+
+    // Simple web-audio "Happy Birthday" melody (synth)
+    async function playHappyBirthdaySynth() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        showToast("Audio not supported on this device.");
+        return;
+      }
+      const ctx = new AudioContext();
+      const master = ctx.createGain();
+      master.gain.value = 0.12;
+      master.connect(ctx.destination);
+
+      // Soft envelope
+      function beep(freq, t, dur) {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = freq;
+
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(1.0, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        o.connect(g);
+        g.connect(master);
+
+        o.start(t);
+        o.stop(t + dur + 0.02);
+      }
+
+      // Notes (approx) in Hz (C major-ish) — a cute, recognizable contour
+      // Happy Birthday to You (key: C)
+      const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00, Bb4 = 466.16, C5 = 523.25;
+      const seq = [
+        [G4, 0.35], [G4, 0.20], [A4, 0.55], [G4, 0.55], [C5, 0.55], [Bb4, 0.90],
+        [G4, 0.35], [G4, 0.20], [A4, 0.55], [G4, 0.55], [D5=587.33, 0.55], [C5, 0.90],
+        [G4, 0.35], [G4, 0.20], [G5=783.99, 0.55], [E5=659.25, 0.55], [C5, 0.55], [Bb4, 0.55], [A4, 0.90],
+        [F5=698.46, 0.35], [F5, 0.20], [E5, 0.55], [C5, 0.55], [D5, 0.55], [C5, 1.10]
+      ];
+
+      // Little reverb-ish shimmer with a delay
+      const delay = ctx.createDelay(0.6);
+      delay.delayTime.value = 0.18;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.25;
+      delay.connect(fb);
+      fb.connect(delay);
+      delay.connect(master);
+
+      // Play
+      let t = ctx.currentTime + 0.04;
+      for (const [freq, dur] of seq) {
+        beep(freq, t, dur);
+        // echo
+        beep(freq, t + 0.18, dur * 0.9);
+        t += dur + 0.04;
+      }
+    }
+
+    // Balloon Game Functions
+    let gameScore = 0;
+    
+    function popBalloon(balloon) {
+      if (balloon.classList.contains('popped')) return;
+      
+      balloon.classList.add('popped');
+      gameScore++;
+      document.getElementById('score').textContent = gameScore;
+      
+      // Create confetti at balloon position
+      const rect = balloon.getBoundingClientRect();
+      confetti({
+        particleCount: 20,
+        spread: 60,
+        origin: { 
+          x: rect.left / window.innerWidth, 
+          y: rect.top / window.innerHeight 
+        }
+      });
+      
+      if (gameScore === 8) {
+        setTimeout(() => {
+          confetti({
+            particleCount: 200,
+            spread: 180,
+            origin: { y: 0.6 }
+          });
+          showToast('🎉 Congratulations! You popped all balloons!');
+        }, 500);
+      }
+    }
+    
+    function resetGame() {
+      gameScore = 0;
+      document.getElementById('score').textContent = gameScore;
+      
+      const balloons = document.querySelectorAll('.game-balloon');
+      balloons.forEach(balloon => {
+        balloon.classList.remove('popped');
+      });
+    }
+
+    // Floating Hearts Function
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      document.getElementById('floatingHearts').appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    // Create floating hearts periodically
+    setInterval(() => {
+      if (Math.random() > 0.7) {
+        createFloatingHeart();
+      }
+    }, 3000);
+
+    /***************
+     * Modal controls
+     ***************/
+    function openModal() {
+      modalOverlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModalFn() {
+      modalOverlay.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    /***************
+     * Apply state to UI
+     ***************/
+    function applyStateToUI() {
+      nameInline.textContent = state.name || "Marwa";
+      footerName.textContent = state.name || "Marwa";
+
+      if (state.age && String(state.age).trim() !== "") {
+        ageInline.textContent = state.age;
+      } else {
+        ageInline.textContent = "—";
+      }
+
+      nameInput.value = state.name || DEFAULTS.name;
+      ageInput.value = state.age ?? "";
+      dateInput.value = state.date ?? "";
+      timeInput.value = state.time ?? "";
+
+      updateCountdown();
+    }
+
+    /***************
+     * Events
+     ***************/
+    settingsForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const next = {
+        ...state,
+        name: nameInput.value.trim() || DEFAULTS.name,
+        age: ageInput.value ? String(Math.max(1, Number(ageInput.value))) : "",
+        date: dateInput.value || "",
+        time: timeInput.value || "",
+      };
+      state = next;
+      saveState(state);
+      applyStateToUI();
+      showToast("Saved ✨");
+      closeModalFn();
+    });
+
+    resetSettingsBtn.addEventListener("click", () => {
+      state = { ...DEFAULTS };
+      saveState(state);
+      applyStateToUI();
+      showToast("Reset done");
+    });
+
+    surpriseBtn.addEventListener("click", async () => {
+      megaConfetti();
+      showToast(`Happy Birthday, ${state.name || "Marwa"}! 🎉`);
+      await playHappyBirthdaySynth();
+    });
+
+    [openSettingsTop, openSettingsHero, openSettingsFooter].forEach(btn => {
+      btn.addEventListener("click", openModal);
+    });
+
+    closeModal.addEventListener("click", closeModalFn);
+    modalClose.addEventListener("click", closeModalFn);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModalFn();
+    });
+
+    modalGoToForm.addEventListener("click", () => {
+      closeModalFn();
+      document.querySelector("#countdown")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    jumpToForm.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeModalFn();
+      document.querySelector("#countdown")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Parallax effect (subtle)
+    function heroParallax() {
+      const hero = document.querySelector(".hero-bg");
+      if (!hero) return;
+      const y = window.scrollY || 0;
+      const offset = Math.min(40, y * 0.06);
+      hero.style.backgroundPosition = `center calc(50% + ${offset}px)`;
+    }
+    window.addEventListener("scroll", heroParallax, { passive: true });
+
+    // Tick countdown every second
+    setInterval(updateCountdown, 1000);
+
+    /***************
+     * Init
+     ***************/
+    function init() {
+      renderWishes();
+      applyStateToUI();
+      setupTiltCards();
+      heroParallax();
+      startTypewriter();
+    }
+    init();
+  </script>
+</body>
+</html>
